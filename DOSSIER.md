@@ -344,3 +344,16 @@ A2A v1.0 `[VERIFIED-NATIVE]` as a *spec* (https://agent2agent.info/docs/concepts
 5. **Run the simulator** (Module 1) with your topology + failure modes. Export the ZIP bundle (Module 5) for your repo.
 
 *All claims above trace to `SOURCE_LEDGER.md`. When in doubt, the ledger wins.*
+
+---
+
+## Appendix A — Commonly Overlooked Risks
+
+The Hardening Lab provides planning aids, not security verification. Its pattern scanner can miss injections; its cost estimates exclude output, retries and caching; its checklists are self-reported. The generated Worker is intentionally disabled and does not implement MCP, storage or security controls.
+
+- **Tool-definition changes and indirect prompt injection:** pin and review the complete tool definition and changes; apply least privilege, isolate tools and treat tool output as untrusted. Pattern matching alone cannot establish safety. [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html), [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices).
+- **Cross-agent privilege escalation:** a malicious tool response can influence later calls to a more privileged tool. Validate actions and permissions outside the model, restrict egress and require action-specific approval for high-impact effects. [OWASP ASI02](https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/).
+- **Costs and quota bursts:** Anthropic reported approximately 15× chat token usage in its multi-agent research system; this is not a universal multiplier. Measure actual input/output, retries, costs and concurrent bursts, then set budgets and backoff. [Anthropic engineering](https://www.anthropic.com/engineering/multi-agent-research-system).
+- **Human review and approval fatigue:** show the exact action and arguments, secure the approval boundary, log outcomes and test reviewers with seeded cases. Approval counts are not proof of safety. [OWASP prompt injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html).
+- **Migration and identity:** inventory state, client versions and server-initiated interactions; test the exact protocol versions used. Authenticate and authorize each request rather than treating a session identifier as proof of identity. [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices).
+- **Regulated data:** verify vendor terms, retention, residency, security features and applicable agreements for the actual product, plan and configuration. A checklist score is not compliance evidence.

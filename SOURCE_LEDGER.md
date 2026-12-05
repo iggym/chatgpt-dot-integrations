@@ -72,3 +72,15 @@
 - No public OpenAI doc describes a "ChatGPT Dot" API endpoint, CLI flag, or webhook. Dots integration surface = ChatGPT UI + Plugins/Developer Mode MCP + Responses API `mcp` tool + Codex delegation. Any "Dot API" claim without a doc link should be treated as `[RESTRICTED / UNSUPPORTED]`.
 - No native Dot ↔ Grok Bot or Dot ↔ Muse direct agent-to-agent protocol exists. All cross-vendor handoffs are `[VERIFIED-BRIDGE]` via MCP/blackboard/email/GitHub.
 - A2A is **not** natively implemented by ChatGPT, Claude Code, Grok, or Muse as of 2026-12-05. A2A cards must be hosted by *your* bridge (Cloudflare Worker) — see Pillar 9.
+
+---
+
+## 6. Commonly Ignored Issues (added 2026-12-05)
+
+| Risk and scope | Source |
+|---|---|
+| MCP tool poisoning, changed tool definitions, untrusted tool output, scoped credentials and limits of pattern scanning | https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html |
+| Session IDs are not authentication; request authorization and exact command review | https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices |
+| Tool misuse, privilege, egress, approvals and agent budgets | https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/ |
+| Indirect prompt injection, approval boundaries and limits of regex filtering | https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html |
+| Anthropic's research system reported approximately 15× chat token use in its data; not a general prediction | https://www.anthropic.com/engineering/multi-agent-research-system |
